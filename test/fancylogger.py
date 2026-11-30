@@ -54,6 +54,12 @@ MSGRE_TPL = r"%%s.*%s" % MSG
 #   FANCYLOGGER_LOGLEVEL_DEBUG=1 FANCYLOGGER_GETLOGGER_DEBUG=1 python setup.py test -F fancylog
 _unused_logger = fancylogger.getLogger("fake_load_test")
 
+# Failure in Jenkins, trying to figure out why
+print(
+    "fancylogger diagnose import: logging.root.level=%s handlers=%s fancylogger._orig_logging_root=%s"
+    % (logging.root.level, logging.root.handlers, fancylogger._orig_logging_root)
+)
+
 
 def _get_tty_stream():
     """Try to open and return a stream connected to a TTY device."""
@@ -513,6 +519,11 @@ class FancyLoggerTest(TestCase):
         # test logging.root is logging root logger
         # this is an assumption made to make the fancyrootlogger code work
         orig_root = logging.getLogger()
+        # This failed in Jenkins CI, trying to figure out why
+        print(
+            "zzz: logging.root.level=%s handlers=%s _orig_logging_root=%s"
+            % (logging.root.level, logging.root.handlers, fancylogger._orig_logging_root)
+        )
         self.assertEqual(logging.root, orig_root,
                          msg='logging.root is the root logger')
         self.assertFalse(isinstance(logging.root, fancylogger.FancyLogger),
